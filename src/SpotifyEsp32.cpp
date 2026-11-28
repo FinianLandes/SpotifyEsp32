@@ -439,6 +439,7 @@ bool Spotify::get_token() {
   if(!response.isNull() && !response["access_token"].isNull()){
     reply = true;
     strncpy(_access_token, response["access_token"].as<const char*>(), sizeof(_access_token));
+    _access_token[sizeof(_access_token) - 1] = '\0'; // Forces the last byte of the buffer to be a null terminator, so the string always has a defined end
   }
   String str_response;
   serializeJson(response, str_response);

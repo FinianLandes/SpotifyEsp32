@@ -620,7 +620,7 @@ class Spotify {
     char _client_secret[100] = "";
 
     /// @brief Current access token used for API requests.
-    char _access_token[400];
+    char _access_token[1024];
 
     /// @brief Char to hold potential custom scopes.
     const char* _custom_scopes;
